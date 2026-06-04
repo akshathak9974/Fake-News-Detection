@@ -114,7 +114,7 @@ http://localhost:5000
 * News Source Credibility Analysis
 * Image and Video Misinformation Detection
 
-## Authors
+## Developed 
 
 * Akshatha
 * Sushma K B
