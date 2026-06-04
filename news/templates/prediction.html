@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Results - Fake News Detector{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-lg">
+            <div class="card-header text-center {% if prediction.prediction == 1 %}bg-danger{% else %}bg-success{% endif %} text-white">
+                <h2 class="mb-0">
+                    {% if prediction.prediction == 1 %}
+                        <img src="https://img.icons8.com/color/48/000000/fake-news.png" class="me-2">
+                        Fake News Detected
+                    {% else %}
+                        <img src="https://img.icons8.com/color/48/000000/verified-account.png" class="me-2">
+                        Legitimate News
+                    {% endif %}
+                </h2>
+            </div>
+            <div class="card-body p-4">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <img src="https://img.icons8.com/color/48/000000/checkmark.png" class="mb-2">
+                                <h5>Legitimate</h5>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-success" style="width: {{ prediction.confidence_true * 100 }}%"></div>
+                                </div>
+                                <span class="fw-bold text-success">{{ "%.1f"|format(prediction.confidence_true * 100) }}%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <img src="https://img.icons8.com/color/48/000000/cancel.png" class="mb-2">
+                                <h5>Fake</h5>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-danger" style="width: {{ prediction.confidence_fake * 100 }}%"></div>
+                                </div>
+                                <span class="fw-bold text-danger">{{ "%.1f"|format(prediction.confidence_fake * 100) }}%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <img src="https://img.icons8.com/color/24/000000/document.png" class="me-2">
+                            Analyzed Text
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">{{ prediction.text }}</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+                        <img src="https://img.icons8.com/color/24/000000/dashboard.png" class="me-2">
+                        Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

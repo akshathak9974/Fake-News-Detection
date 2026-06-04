@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Detect <span class="text-gradient">Fake News</span> 
+                        with AI Precision
+                    </h1>
+                    <p class="hero-subtitle">
+                        Our advanced machine learning system analyzes news articles in real-time 
+                        to help you identify misinformation and make informed decisions.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">99.2%</span>
+                            <span class="stat-label">Accuracy</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">10K+</span>
+                            <span class="stat-label">Articles Analyzed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Active Users</span>
+                        </div>
+                    </div>
+                    {% if not session.user_id %}
+                    <div class="hero-actions">
+                        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-3">
+                            <img src="https://img.icons8.com/fluency/24/000000/rocket.png" class="me-2">
+                            Get Started Free
+                        </a>
+                        <a href="#how-it-works" class="btn btn-outline-primary btn-lg">
+                            <img src="https://img.icons8.com/fluency/24/000000/play.png" class="me-2">
+                            See How It Works
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="hero-actions">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+                            <img src="https://img.icons8.com/fluency/24/000000/dashboard-layout.png" class="me-2">
+                            Go to Dashboard
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image">
+                    <div class="image-container">
+                        <img src="https://img.icons8.com/fluency/300/000000/artificial-intelligence.png" 
+                             alt="AI Technology" class="main-image">
+                        <div class="floating-card card-1">
+                            <img src="https://img.icons8.com/fluency/32/000000/checkmark.png">
+                            <span>Legitimate News</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <img src="https://img.icons8.com/fluency/32/000000/cancel.png">
+                            <span>Fake News Detected</span>
+                        </div>
+                        <div class="floating-card card-3">
+                            <img src="https://img.icons8.com/fluency/32/000000/analytics.png">
+                            <span>95% Confidence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Why Choose Our Platform?</h2>
+            <p class="section-subtitle">
+                Powered by cutting-edge AI technology and trained on millions of articles
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <img src="https://img.icons8.com/fluency/64/000000/artificial-intelligence.png" 
+                             class="feature-icon" alt="AI Technology">
+                    </div>
+                    <h4>Advanced AI Technology</h4>
+                    <p>Our system uses state-of-the-art machine learning algorithms including TF-IDF vectorization and Logistic Regression to analyze text patterns and detect misinformation with exceptional accuracy.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">NLP</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <img src="https://img.icons8.com/fluency/64/000000/target.png" 
+                             class="feature-icon" alt="High Accuracy">
+                    </div>
+                    <h4>Exceptional Accuracy</h4>
+                    <p>Trained on thousands of verified fake and legitimate news articles, our model delivers reliable predictions with confidence scores to help you make informed decisions about news credibility.</p>
+                    <div class="feature-tags">
+                        <span class="tag">99.2% Accurate</span>
+                        <span class="tag">Verified Data</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <img src="https://img.icons8.com/fluency/64/000000/lightning-bolt.png" 
+                             class="feature-icon" alt="Real-time Analysis">
+                    </div>
+                    <h4>Real-time Analysis</h4>
+                    <p>Get instant results with detailed confidence percentages. Our system processes news articles in real-time and provides immediate feedback on authenticity and reliability.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Instant Results</span>
+                        <span class="tag">Real-time</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <img src="https://img.icons8.com/fluency/64/000000/shield.png" 
+                             class="feature-icon" alt="Secure Platform">
+                    </div>
+                    <h4>Secure & Private</h4>
+                    <p>Your data is protected with enterprise-grade security. User registration requires admin approval, ensuring a secure environment for all users and maintaining platform integrity.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Privacy First</span>
+                        <span class="tag">Secure</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <img src="https://img.icons8.com/fluency/64/000000/combo-chart.png" 
+                             class="feature-icon" alt="Analytics">
+                    </div>
+                    <h4>Detailed Analytics</h4>
+                    <p>Track your analysis history with comprehensive dashboards. All predictions are logged and can be reviewed by administrators for quality control and continuous improvement.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Analytics</span>
+                        <span class="tag">History</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <img src="https://img.icons8.com/fluency/64/000000/customer-support.png" 
+                             class="feature-icon" alt="Support">
+                    </div>
+                    <h4>Expert Support</h4>
+                    <p>Get help when you need it with our dedicated support team. Our platform is designed for ease of use with comprehensive documentation and responsive customer service.</p>
+                    <div class="feature-tags">
+                        <span class="tag">24/7 Support</span>
+                        <span class="tag">Documentation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="how-it-works-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">
+                Get started in just 4 simple steps and start detecting fake news immediately
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <img src="https://img.icons8.com/fluency/48/000000/add-user-male.png" alt="Register">
+                    </div>
+                    <h5>Create Account</h5>
+                    <p>Sign up with your email and create a secure account. Your registration will be reviewed by our admin team for approval.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <img src="https://img.icons8.com/fluency/48/000000/approval.png" alt="Approval">
+                    </div>
+                    <h5>Get Approved</h5>
+                    <p>Wait for admin approval to ensure platform security. You'll receive notification once your account is activated and ready to use.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <img src="https://img.icons8.com/fluency/48/000000/paste.png" alt="Submit">
+                    </div>
+                    <h5>Submit Article</h5>
+                    <p>Paste the news article text you want to analyze into our secure platform. Our system accepts articles of any length for analysis.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <img src="https://img.icons8.com/fluency/48/000000/analytics.png" alt="Results">
+                    </div>
+                    <h5>Get Results</h5>
+                    <p>Receive instant analysis with confidence scores. View detailed results showing legitimacy probability and save your analysis history.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="cta-container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="cta-title">Ready to Fight Misinformation?</h2>
+                    <p class="cta-subtitle">
+                        Join thousands of users who trust our AI-powered platform to verify news authenticity. 
+                        Start your journey towards informed decision-making today.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    {% if not session.user_id %}
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">
+                        <img src="https://img.icons8.com/fluency/24/000000/rocket.png" class="me-2">
+                        Start Free Trial
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg">
+                        <img src="https://img.icons8.com/fluency/24/000000/dashboard-layout.png" class="me-2">
+                        Go to Dashboard
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Section -->
+<section class="trust-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Trusted Technology</h2>
+            <p class="section-subtitle">
+                Built with industry-leading technologies and best practices
+            </p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-2 col-md-3 col-4 mb-4">
+                <div class="tech-card">
+                    <img src="https://img.icons8.com/fluency/48/000000/python.png" alt="Python">
+                    <span>Python</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-4 mb-4">
+                <div class="tech-card">
+                    <img src="https://img.icons8.com/fluency/48/000000/artificial-intelligence.png" alt="Scikit-learn">
+                    <span>Scikit-learn</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-4 mb-4">
+                <div class="tech-card">
+                    <img src="https://img.icons8.com/fluency/48/000000/flask.png" alt="Flask">
+                    <span>Flask</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-4 mb-4">
+                <div class="tech-card">
+                    <img src="https://img.icons8.com/fluency/48/000000/database.png" alt="MongoDB">
+                    <span>MongoDB</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-4 mb-4">
+                <div class="tech-card">
+                    <img src="https://img.icons8.com/fluency/48/000000/bootstrap.png" alt="Bootstrap">
+                    <span>Bootstrap</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

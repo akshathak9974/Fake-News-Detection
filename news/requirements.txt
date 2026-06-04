@@ -1,0 +1,11 @@
+Flask
+Flask-PyMongo
+Flask-Login
+Flask-WTF
+WTForms
+Werkzeug
+scikit-learn
+pandas
+joblib
+python-dotenv
+bcrypt
